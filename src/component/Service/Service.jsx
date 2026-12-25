@@ -1,41 +1,143 @@
-import React, { useEffect } from 'react';
-import { FaCode, FaLaptopCode, FaReact } from 'react-icons/fa';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import React, { useEffect } from "react";
+import {
+  FaCode,
+  FaLaptopCode,
+  FaWordpress,
+  FaRobot,
+  FaTasks,
+  FaDatabase,
+  FaArrowRight,
+  FaReact,
+} from "react-icons/fa";
 
-const Service = () => { 
+import AOS from "aos";
+import "aos/dist/aos.css";
+import "./Service.css";
 
-        useEffect(() => {
-                AOS.init({
-                  duration: 800, // Specify the animation duration
-                });
-              }, []);
+const services = [
+  {
+    icon: FaCode,
+    title: "Frontend Development",
+    description:
+      "Creating beautiful, responsive and user-friendly interfaces using HTML, CSS, JavaScript, React.js, Tailwind CSS and Bootstrap.",
+    color: "text-orange-400",
+    bg: "bg-orange-500/10",
+  },
+  {
+    icon: FaLaptopCode,
+    title: "Backend Development",
+    description:
+      "Building secure, scalable and efficient backend systems using Node.js, Express.js, REST APIs and database technologies.",
+    color: "text-blue-400",
+    bg: "bg-blue-500/10",
+  },
+  {
+    icon: FaReact,
+    title: "MERN Stack Web Development",
+    description:
+      "Developing full-stack web applications using MongoDB, Express.js, React.js and Node.js with modern architecture and functionality.",
+    color: "text-cyan-400",
+    bg: "bg-cyan-500/10",
+  },
+  {
+    icon: FaWordpress,
+    title: "WordPress Development",
+    description:
+      "Building professional, responsive and SEO-friendly WordPress websites, business websites, landing pages and customized solutions.",
+    color: "text-indigo-400",
+    bg: "bg-indigo-500/10",
+  },
+  {
+    icon: FaTasks,
+    title: "Virtual Assistant",
+    description:
+      "Providing reliable virtual assistance including data entry, web research, email management, document formatting and administrative tasks.",
+    color: "text-green-400",
+    bg: "bg-green-500/10",
+  },
+  {
+    icon: FaRobot,
+    title: "AI Automation",
+    description:
+      "Automating repetitive business workflows using AI-powered tools, smart integrations and automation solutions to improve productivity.",
+    color: "text-purple-400",
+    bg: "bg-purple-500/10",
+  },
+];
 
-        return (
-                <div className='mb-10'>
-                        <h3 className='text-xl font-semibold mb-5'>My Service</h3>
-                        <div className='grid md:grid-cols-3 gap-10'>
-                                <div data-aos="zoom-in" className='w-full text-center h-72 px-4 py-5 space-y-2 shadow-xl bg-gradient-to-r from-[#15213D] to-[#0F172A]'>
-                                        <FaCode className='text-5xl md:text-7xl text-orange-500 mx-auto'></FaCode>
-                                        <h2 className='text-lg md:text-3xl font-bold'>Front End Development</h2>
-                                        <p className='text-sm md:text-base'>The three main languages are HTML, CSS, and JavaScript.Also focus on frameworks, libraries, and other useful tools.example Tailwind, Bootstrap, React and others</p>
+const Service = () => {
+  useEffect(() => {
+    AOS.init({
+      duration: 900,
+      once: true,
+      easing: "ease-out-cubic",
+    });
+  }, []);
 
-                                </div>
-                                <div data-aos="zoom-in" className='w-full text-center h-72 p-4 space-y-2 shadow-xl bg-[#0F172A]'>
-                                        <FaLaptopCode className='text-5xl md:text-7xl text-orange-500 mx-auto'></FaLaptopCode>
-                                        <h2 className='text-lg md:text-3xl font-bold'>Backend Development</h2>
-                                        <p className='text-sm md:text-base'>Use MERN stack technologies that enables faster application development.There are many good reasons to use the MERN Stack.For example, 3-tier architecture that includes frontend, backend, and database using JavaScript and JSON.</p>
-                                </div>
-                                <div data-aos="zoom-in" className='w-full text-center h-72 p-4  space-y-2 shadow-xl bg-gradient-to-r from-[#0F172A] to-[#15213D]'>
+  return (
+    <section
+      id="service"
+      className="Service-container pt-20 px-4 md:px-8 lg:px-12"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Section Heading */}
+        <div className="text-center mb-14" data-aos="fade-up">
+          <p className="text-indigo-500 uppercase tracking-[5px] text-sm font-bold mb-3">
+            What I Offer
+          </p>
 
-                                        <FaReact className='text-5xl md:text-7xl text-orange-500 mx-auto'></FaReact>
-                                        <h2 className='text-lg md:text-3xl font-bold'>Single Page Application</h2>
-                                        <p className='text-sm md:text-base'>A single page application is a website or web application that dynamically rewrites a current web page with new data from the web server, instead of the default method of a web browser loading entire new pages.</p>
-                                </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900">
+            My <span className="text-indigo-600">Services</span>
+          </h2>
 
-                        </div>
+          <div className="w-20 h-1 bg-indigo-600 rounded-full mx-auto mt-5"></div>
+
+          <p className="text-slate-500 max-w-2xl mx-auto mt-5 leading-7">
+            I provide modern digital solutions to help businesses build their
+            online presence, improve productivity and achieve their goals.
+          </p>
+        </div>
+
+        {/* Service Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {services.map((service, index) => {
+            const Icon = service.icon;
+
+            return (
+              <div
+                key={service.title}
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
+                className="service-card group"
+              >
+                {/* Icon */}
+                <div className={`service-icon ${service.bg}`}>
+                  <Icon
+                    className={`text-4xl ${service.color} transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6`}
+                  />
                 </div>
-        );
+
+                {/* Content */}
+                <h3 className="text-xl md:text-2xl font-bold text-white mb-4">
+                  {service.title}
+                </h3>
+
+                <p className="text-slate-400 text-sm md:text-base leading-7">
+                  {service.description}
+                </p>
+
+                {/* Bottom Decoration */}
+                <div className="mt-7 flex items-center gap-2 text-indigo-400 font-semibold text-sm">
+                  <span>Professional Solutions</span>
+                  <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-2" />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Service;

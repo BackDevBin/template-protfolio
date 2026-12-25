@@ -1,0 +1,264 @@
+
+.portfolio-section {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1375px;
+  margin: 0 auto;
+  
+}
+
+/* Portfolio Card */
+.portfolio-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #15213d,
+    #0f172a
+  );
+
+  border: 1px solid rgba(99, 102, 241, 0.12);
+
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+
+  transition: all 0.4s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(99, 102, 241, 0.6);
+
+  box-shadow: 0 20px 45px rgba(79, 70, 229, 0.2);
+}
+
+/* Project Image */
+.portfolio-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: #111a2e;
+}
+
+.portfolio-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 0.6s ease;
+}
+
+.portfolio-card:hover .portfolio-image {
+  transform: scale(1.07);
+}
+
+/* Image Overlay */
+.portfolio-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(15, 23, 42, 0.65);
+
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.portfolio-card:hover .portfolio-image-overlay {
+  opacity: 1;
+}
+
+.preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 22px;
+
+  color: white;
+  background: #4f46e5;
+
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+
+  transform: translateY(15px);
+  transition: all 0.4s ease;
+}
+
+.portfolio-card:hover .preview-btn {
+  transform: translateY(0);
+}
+
+.preview-btn:hover {
+  background: #4338ca;
+}
+
+/* Project Category */
+.project-links {
+  width: 100%;
+  padding: 0 6px;
+  position: absolute;
+  bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 2;
+}
+
+.project-category {
+  position: static;
+  padding: 7px 13px;
+  color: #e0e7ff;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.project-category:hover {
+  background: #4f46e5;
+  color: #fff;
+}
+/* Project Content */
+.portfolio-content {
+  padding: 28px;
+}
+
+/* Technology Badges */
+.technology-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 7px 13px;
+
+  color: #c7d2fe;
+  background: rgba(99, 102, 241, 0.1);
+
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  transition: all 0.3s ease;
+}
+
+.technology-badge:hover {
+  color: white;
+  background: rgba(79, 70, 229, 0.3);
+  border-color: rgba(129, 140, 248, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Project Links */
+.portfolio-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding-top: 20px;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.project-link,
+.project-live-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 10px 14px;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+}
+
+.project-link {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.project-link:hover {
+  color: white;
+  background: rgba(99, 102, 241, 0.2);
+  border-color: #6366f1;
+  transform: translateY(-3px);
+}
+
+.project-live-link {
+  margin-left: auto;
+  color: white;
+  background: #4f46e5;
+}
+
+.project-live-link:hover {
+  background: #4338ca;
+  transform: translateX(4px);
+}
+
+/* Tablet Responsive */
+@media (max-width: 768px) {
+  .portfolio-image-wrapper {
+    height: 230px;
+  }
+
+  .portfolio-content {
+    padding: 23px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .portfolio-image-wrapper {
+    height: 200px;
+  }
+
+  .portfolio-content {
+    padding: 20px;
+  }
+
+  .portfolio-links {
+    gap: 8px;
+  }
+
+  .project-link,
+  .project-live-link {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .project-live-link {
+    margin-left: 0;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-card,
+  .portfolio-image,
+  .portfolio-image-overlay,
+  .preview-btn,
+  .technology-badge,
+  .project-link,
+  .project-live-link {
+    transition: none;
+  }
+}

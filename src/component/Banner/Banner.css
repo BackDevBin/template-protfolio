@@ -1,0 +1,409 @@
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero-section {
+  width: 100%;
+  overflow: hidden;
+  padding-top: 80px;
+  
+}
+
+.hero-section *,
+.hero-section *::before,
+.hero-section *::after {
+  box-sizing: border-box;
+}
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.hero-section .hero-container {
+  width: 100%;
+  max-width: 1375px;
+  height: 736px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+
+  padding: 0 50px;
+
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 1375px 736px;
+}
+
+/* =================================
+   LEFT CONTENT
+================================= */
+
+.hero-section .hero-content {
+  width: 100%;
+  max-width: 650px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* =================================
+   INTRO LABEL
+================================= */
+
+.hero-section .hero-tag {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  margin-bottom: 4px;
+
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.hero-section .hero-tag-line {
+  width: 28px;
+  height: 3px;
+  flex-shrink: 0;
+
+  background: #6366f1;
+  border-radius: 10px;
+}
+
+/* =================================
+   MAIN HEADING
+================================= */
+
+.hero-section .hero-title {
+  display: block;
+  width: 100%;
+  margin: 0;
+
+  color: #172033;
+
+  font-size: clamp(48px, 5.5vw, 76px);
+  font-weight: 800;
+
+  line-height: 1.13;
+  letter-spacing: -2.8px;
+  text-align: left;
+}
+
+.hero-section .hero-name {
+  display: block;
+  margin-top: 5px;
+
+  color: #4f46e5;
+}
+
+.hero-section .name-dot {
+  color: #f59e0b;
+}
+
+/* =================================
+   PROFESSION
+================================= */
+
+.hero-section .hero-role {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+
+  width: 100%;
+  margin-top: 0;
+  padding: 0;
+
+  background: transparent;
+}
+
+.hero-section .hero-role-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  color: #4f46e5;
+  background: #eef2ff;
+
+  border: 1px solid #dbe4ff;
+  border-radius: 12px;
+
+  font-size: 19px;
+  line-height: 1;
+}
+
+.hero-section .hero-role-icon svg {
+  display: block;
+}
+
+.hero-section .hero-role-text {
+  display: flex;
+  align-items: center;
+
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+
+  color: #a55a05;
+
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+/* =================================
+   DESCRIPTION
+================================= */
+
+.hero-section .hero-description {
+  display: block;
+
+  width: 100%;
+  max-width: 540px;
+
+  margin: 8px 0 0;
+
+  color: #26374e;
+
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+
+  text-align: left;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.hero-section .hero-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.hero-section .hero-primary-btn,
+.hero-section .hero-secondary-btn {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 54px;
+  padding: 0 24px;
+
+  border-radius: 9px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* PRIMARY BUTTON */
+
+.hero-section .hero-primary-btn {
+  color: #ffffff;
+
+  background: #4f46e5;
+  border: 1px solid #4f46e5;
+
+  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.20);
+}
+
+.hero-section .hero-primary-btn:hover {
+  color: #ffffff;
+  background: #4338ca;
+
+  transform: translateY(-3px);
+}
+
+.hero-section .hero-primary-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.hero-section .hero-primary-btn:hover svg {
+  transform: translateX(5px);
+}
+
+/* SECONDARY BUTTON */
+
+.hero-section .hero-secondary-btn {
+  color: #334155;
+
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #dbe2ea;
+}
+
+.hero-section .hero-secondary-btn:hover {
+  color: #4f46e5;
+  border-color: #6366f1;
+
+  transform: translateY(-3px);
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 992px) {
+
+  .hero-section .hero-container {
+    height: 700px;
+    padding: 60px 35px;
+
+    background-position: center center;
+    background-size: 1375px 736px;
+  }
+
+  .hero-section .hero-content {
+    max-width: 550px;
+  }
+
+  .hero-section .hero-title {
+    font-size: 58px;
+  }
+
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 768px) {
+
+  .hero-section {
+    padding-top: 0;
+    background: #F5F5F0;
+  }
+
+  .hero-section .hero-container {
+    height: 850px;
+    padding: 60px 28px;
+
+    background-image: none !important;
+    background-color: #F5F5F0;
+
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .hero-section .hero-content {
+    width: 100%;
+    max-width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-section .hero-title {
+    font-size: clamp(46px, 9vw, 62px);
+  }
+
+  .hero-section .hero-description {
+    max-width: 510px;
+    font-size: 15px;
+  }
+
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+
+  .hero-section .hero-container {
+    height: 780px;
+    padding: 50px 20px;
+  }
+
+  .hero-section .hero-tag {
+    font-size: 10px;
+    letter-spacing: 1.7px;
+  }
+
+  .hero-section .hero-title {
+    font-size: 43px;
+    letter-spacing: -1.8px;
+  }
+
+  .hero-section .hero-role {
+    gap: 11px;
+    margin-top: 22px;
+  }
+
+  .hero-section .hero-role-text {
+    font-size: 19px;
+    min-height: 40px;
+    line-height: 1;
+  }
+
+  .hero-section .hero-role-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+
+  .hero-section .hero-description {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .hero-section .hero-buttons {
+    gap: 11px;
+    margin-top: 25px;
+  }
+
+  .hero-section .hero-primary-btn,
+  .hero-section .hero-secondary-btn {
+    min-height: 49px;
+    padding: 0 15px;
+    font-size: 12px;
+  }
+
+}
+
+/* =================================
+   FINAL LAYOUT PROTECTION
+================================= */
+
+.hero-section .hero-content {
+  flex: 0 1 650px;
+  min-width: 0;
+}
+
+.hero-section .hero-tag,
+.hero-section .hero-title,
+.hero-section .hero-description,
+.hero-section .hero-role,
+.hero-section .hero-buttons {
+  flex-shrink: 0;
+}

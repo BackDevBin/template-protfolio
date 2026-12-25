@@ -1,3 +1,39 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =================================
+   GLOBAL CSS
+================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #e2e2de;
+  color: #172033;
+  overflow-x: hidden;
+}
+
+/* =================================
+   SECTION BACKGROUNDS
+================================= */
+
+#service,
+#skill,
+#about,
+#portfolio,
+#contact {
+  background-color: #F5F5F0 !important;
+}

@@ -1,82 +1,115 @@
-import React, { useEffect } from 'react';
-import pic from '../../assets/pic.png'
-import laptop from '../../assets/portfolio/laptop.png'
-import resume from '../../assets/portfolio/resume.png'
-import { saveAs } from 'file-saver';
+import React, { useEffect } from "react";
+import banner from "../../assets/banner.jpeg";
 
-import { FaArrowRight, FaDownload } from 'react-icons/fa';
-import Marquee from 'react-fast-marquee';
-import { Link } from 'react-scroll';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import { Link } from "react-scroll";
 
+import { FaArrowRight, FaDownload, FaCode } from "react-icons/fa";
+
+import { TypeAnimation } from "react-type-animation";
+
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+import "./Banner.css";
 
 const Banner = () => {
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: "ease-out-cubic",
+    });
+  }, []);
 
-    useEffect(() => {
-        AOS.init({
-          duration: 800, // Specify the animation duration
-        });
-      }, []);
+  return (
+    <section className="hero-section" id="home">
+      <div
+        className="hero-container"
+        style={{
+          backgroundImage: `url(${banner})`,
+        }}
+      >
+        <div className="hero-content">
+          {/* Intro */}
+          <div className="hero-tag" data-aos="fade-right">
+            <span className="hero-tag-line"></span>
+            WELCOME TO MY PORTFOLIO
+          </div>
 
+          {/* Heading */}
+          <h1 className="hero-title" data-aos="fade-up" data-aos-delay="150">
+            Hello, I'm
+            <span className="hero-name">
+              Tishan Sarker<span className="name-dot">.</span>
+            </span>
+          </h1>
 
-    return (
-        <div className='md:flex gap-10 m-2 text-slate-400 '>
-            <div data-aos="fade-right" className='mt-3 md:w-1/2  px-3 py-3 space-y-2 shadow-xl bg-indigo-950  flex gap-6 items-center'>
+          {/* Profession Animation */}
+          <div className="hero-role" data-aos="fade-up" data-aos-delay="250">
+            <span className="hero-role-icon">
+              <FaCode />
+            </span>
 
-                <div className='w-2/5 rounded-lg'>
-                    <img className='rounded-full md:w-56 md:h-56 ms-2 pt-2 bg-slate-300 shadow-xl' src={pic} alt="" />
-                </div>
-                <div className='relative w-3/5'>
-                    <h4 className='text-lg md:text-xl font-semibold'> Hi, I am</h4>
-                    <h2 className='text-xl md:text-4xl font-bold'>Tishan Sarker</h2>
-                    <h3 className='text-lg md:text-xl font-semibold mt-1'> Mern Stack Developer</h3>
-                    <p className='text-xs md:text-md mt-2 font-semibold'>I build clean, modern, great looking and interactive Mern Stack based web application....</p>
-                    <Link to='about'  spy={true} smooth={true} offset={-80} duration={500} className="absolute md:text-2xl md:bottom--1 right-5 px-3 py-1 mt-2 border rounded-full hover:bg-gradient-to-r from-blue-950 via-purple-700 to-blue-950"><FaArrowRight></FaArrowRight></Link>
-                </div>
-            </div>
+            <h2 className="hero-role-text">
+              <TypeAnimation
+                sequence={[
+                  "Full Stack Developer",
+                  1500,
+                  "Frontend Developer",
+                  1500,
+                  "Backend Developer",
+                  1500,
+                  "React Developer",
+                  1500,
+                  "MERN Stack Developer",
+                  1500,
+                ]}
+                speed={50}
+                deletionSpeed={60}
+                repeat={Infinity}
+              />
+            </h2>
+          </div>
 
-            <div  className='mt-3 md:w-1/2'>
-                <div data-aos="fade-left" data-aos-delay="600" className='w-full shadow-xl bg-blue-950 flex mb-3 md:mb-8'>
-                    <h3 className='text-lg p-3 md:text-lg font-semibold bg-indigo-950 w-52'>Latest Exploring</h3>
-                    <Marquee>
-                        <div className='flex gap-5'>
-                            <p className='border border-orange-700 bg-[#0F172A] font-semibold rounded px-2'>Next.js</p>
-                            <p className='border border-orange-700 bg-[#0F172A] font-semibold rounded px-2'>Node.js</p>
-                            <p className='border border-orange-700 bg-[#0F172A] font-semibold rounded px-2'>Express.js</p>
-                            <p className='border border-orange-700 bg-[#0F172A] font-semibold rounded px-2'>Firebase</p>
-                        </div>
-                    </Marquee>
-                </div>
+          {/* Description */}
+          <p
+            className="hero-description"
+            data-aos="fade-up"
+            data-aos-delay="350"
+          >
+            I'm a passionate Full Stack Developer building modern, responsive,
+            and scalable web applications with clean code and seamless user
+            experiences.I enjoy turning ideas into impactful digital products
+            through creativity and problem-solving.
+          </p>
 
-                <div className='flex gap-8'>
+          {/* Buttons */}
+          <div className="hero-buttons" data-aos="fade-up" data-aos-delay="450">
+            <Link
+              to="portfolio"
+              spy={true}
+              smooth={true}
+              offset={-80}
+              duration={500}
+              className="hero-primary-btn"
+            >
+              View My Work
+              <FaArrowRight />
+            </Link>
 
-                    <div data-aos="fade-up" data-aos-delay="1000" className='w-full h-50 p-2 shadow-xl bg-indigo-950 '>
-                        <img className='mx-auto h-36' src={laptop} alt="" />
-                        <p className='text-xs uppercase font-semibold'>Showcase</p>
-                        <div className='flex justify-between items-center'>
-                            <h4 className=' text-2xl font-semibold'>Projects</h4>
-                            <Link to='portfolio'  spy={true} smooth={true} offset={-80} duration={500}> <button><FaArrowRight className='text-3xl me-1'></FaArrowRight></button></Link>
-                           
-                        </div>
-                    </div>
-                    <div data-aos="fade-up" data-aos-delay="1400" className='w-full h-50 p-2 shadow-xl bg-indigo-950 '>
-                        <img className='mx-auto h-36' src={resume} alt="" />
-                        <p className='text-xs uppercase font-semibold px-2'>Download</p>
-                        <div className='flex justify-between items-center px-2'>
-                            <h4 className='text-2xl font-semibold'>Resume</h4>
-                            <a href="Tishan_Sarker_Resume.pdf" download="Tishan__Resume.pdf"><button><FaDownload className='text-2xl me-1'></FaDownload></button></a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-
-
-
+            <a
+              href="/Tishan_Sarker_Resume.pdf"
+              download="Tishan_Sarker_Resume.pdf"
+              className="hero-secondary-btn"
+            >
+              <FaDownload />
+              Download CV
+            </a>
+          </div>
         </div>
-    );
+      </div>
+    </section>
+  );
 };
 
 export default Banner;

@@ -1,25 +1,22 @@
-import { Outlet } from 'react-router-dom'
-import './App.css'
-import Banner from './component/Banner/Banner'
-import Contact from './component/Contact/Contact'
-import MySkill from './component/MySkill/MySkill'
-import Navbar from './component/Navbar/Navbar'
-import Protfolio from './component/Protfolio/Protfolio'
-import Service from './component/Service/Service'
+import { Outlet } from "react-router-dom";
+import "./App.css";
+import Banner from "./component/Banner/Banner";
+import MySkill from "./component/MySkill/MySkill";
+import Navbar from "./component/Navbar/Navbar";
+import Protfolio from "./component/Protfolio/Protfolio";
+import Service from "./component/Service/Service";
+import Footer from "./component/Footer/Footer";
 
-function App() { // #7D3C98  #0f172a
-
+function App() {
   return (
-    <div className='md:px-16 bg-gradient-to-r from-[#0f172a] via-blue-950 to-[#0f172a]'>
-      
+    <div>
       <Navbar></Navbar>
 
       <Outlet></Outlet>
-      
-      <Contact></Contact>
-     
+
+      <Footer></Footer>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
